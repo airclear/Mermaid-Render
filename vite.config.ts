@@ -7,14 +7,26 @@ import { resolve } from 'path'
 export default defineConfig(({ mode }) => {
   const isExtension = mode === 'extension'
   
+  const input: Record<string, string> = {
+    main: resolve(__dirname, 'index.html'),
+  }
+  
+  if (isExtension) {
+    input.background = resolve(__dirname, 'src/background.ts')
+  }
+
   return {
     plugins: [vue()],
+    base: isExtension ? './' : '/',
     build: {
       outDir: isExtension ? 'dist-extension' : 'dist',
       rollupOptions: {
-        input: {
-          main: resolve(__dirname, 'index.html'),
-        },
+        input,
+        output: isExtension
+          ? {
+              entryFileNames: '[name].js',
+            }
+          : undefined,
       },
     },
     test: {
