@@ -7,10 +7,10 @@ This plan outlines the steps to adapt the `tool-mermaid` application into a Chro
 - [x] Task: Configure Vite for multi-target builds. 3ca0e83
     - [x] Update `vite.config.ts` to support building both the web app and the extension.
     - [x] Add a specific build command for the extension in `package.json`.
-- [ ] Task: Create Extension Manifest and Assets.
-    - [ ] Create `public/manifest.json` following Manifest V3 standards.
-    - [ ] Set `action` to open `index.html` in a new tab (using a background script if necessary, or `default_popup` if we were using a popup, but since we want a new tab, we'll likely use a background worker).
-    - [ ] Source or create placeholder icons (16, 48, 128) in `public/icons/`.
+- [x] Task: Create Extension Manifest and Assets. 4b92006
+    - [x] Create `public/manifest.json` following Manifest V3 standards.
+    - [x] Set `action` to open `index.html` in a new tab (using a background script if necessary, or `default_popup` if we were using a popup, but since we want a new tab, we'll likely use a background worker).
+    - [x] Source or create placeholder icons (16, 48, 128) in `public/icons/`.
 - [ ] Task: Implement Background Service Worker.
     - [ ] Create `src/background.ts` to handle the `action.onClicked` event to open `index.html` in a new tab.
     - [ ] Ensure the background script is bundled correctly by Vite.
