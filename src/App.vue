@@ -1,30 +1,42 @@
 <script setup lang="ts">
-import HelloWorld from './components/HelloWorld.vue'
+import { Layout } from 'ant-design-vue';
+const { Header, Content } = Layout;
 </script>
 
 <template>
-  <div>
-    <a href="https://vite.dev" target="_blank">
-      <img src="/vite.svg" class="logo" alt="Vite logo" />
-    </a>
-    <a href="https://vuejs.org/" target="_blank">
-      <img src="./assets/vue.svg" class="logo vue" alt="Vue logo" />
-    </a>
-  </div>
-  <HelloWorld msg="Vite + Vue" />
+  <a-layout class="layout">
+    <a-layout-header class="header">
+      <div class="logo">Mermaid Tool</div>
+    </a-layout-header>
+    <a-layout-content class="content">
+      <div class="main-container">
+        <!-- Content will go here -->
+      </div>
+    </a-layout-content>
+  </a-layout>
 </template>
 
 <style scoped>
+.layout {
+  min-height: 100vh;
+}
+.header {
+  display: flex;
+  align-items: center;
+  padding: 0 24px;
+  color: white;
+}
 .logo {
-  height: 6em;
-  padding: 1.5em;
-  will-change: filter;
-  transition: filter 300ms;
+  font-size: 1.5rem;
+  font-weight: bold;
 }
-.logo:hover {
-  filter: drop-shadow(0 0 2em #646cffaa);
+.content {
+  padding: 24px;
+  background: #f0f2f5;
 }
-.logo.vue:hover {
-  filter: drop-shadow(0 0 2em #42b883aa);
+.main-container {
+  background: #fff;
+  padding: 24px;
+  min-height: 280px;
 }
 </style>
