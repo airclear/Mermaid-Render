@@ -1,0 +1,8 @@
+{
+  "track_id": "mvp_web_app_20260203",
+  "type": "feature",
+  "status": "new",
+  "created_at": "2026-02-03T15:30:00Z",
+  "updated_at": "2026-02-03T15:30:00Z",
+  "description": "Build the core MVP web application with a split-screen editor, real-time beautiful-mermaid rendering, and session history."
+}

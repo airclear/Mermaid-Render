@@ -1,0 +1,37 @@
+# Implementation Plan: MVP Web App
+
+## Phase 1: Project Scaffolding & Basic Setup
+- [ ] Task: Initialize Vite project with Vue 3 and TypeScript
+    - [ ] Run `npm create vite@latest . -- --template vue-ts`
+    - [ ] Install dependencies: `ant-design-vue`, `beautiful-mermaid`, `codemirror`, `@codemirror/lang-javascript` (or specific mermaid if available), `lucide-vue-next` (for icons)
+- [ ] Task: Configure basic project structure and Ant Design Vue
+    - [ ] Set up Ant Design Vue plugin in `main.ts`
+    - [ ] Create basic layout component with a header and main content area
+- [ ] Task: Conductor - User Manual Verification 'Phase 1: Project Scaffolding & Basic Setup' (Protocol in workflow.md)
+
+## Phase 2: Core Editor & Preview Layout
+- [ ] Task: Create Split-Screen Layout Component
+    - [ ] Write Tests: Verify layout renders editor and preview containers
+    - [ ] Implement: Use Ant Design Vue or custom CSS for a flexible split pane
+- [ ] Task: Integrate CodeMirror 6 Editor
+    - [ ] Write Tests: Verify editor component mounts and emits changes
+    - [ ] Implement: Create a Vue wrapper for CodeMirror
+- [ ] Task: Integrate beautiful-mermaid Preview
+    - [ ] Write Tests: Verify preview component renders a placeholder or SVG
+    - [ ] Implement: Create a component that uses `beautiful-mermaid` to render the editor's content
+- [ ] Task: Add Editor Collapse Functionality
+    - [ ] Write Tests: Verify state changes and layout updates when collapsed
+    - [ ] Implement: Add a toggle button and transition logic
+- [ ] Task: Conductor - User Manual Verification 'Phase 2: Core Editor & Preview Layout' (Protocol in workflow.md)
+
+## Phase 3: Features & Persistence
+- [ ] Task: Implement Theme Selection
+    - [ ] Write Tests: Verify theme change updates the renderer
+    - [ ] Implement: Add a selector in the header and pass theme to `beautiful-mermaid`
+- [ ] Task: Implement Export Functionality (SVG/PNG)
+    - [ ] Write Tests: Verify export triggers download logic
+    - [ ] Implement: Use `beautiful-mermaid` or browser APIs to capture and download the diagram
+- [ ] Task: Implement Session History & LocalStorage
+    - [ ] Write Tests: Verify data is saved to and loaded from `localStorage`
+    - [ ] Implement: Create a history sidebar and auto-save logic
+- [ ] Task: Conductor - User Manual Verification 'Phase 3: Features & Persistence' (Protocol in workflow.md)
