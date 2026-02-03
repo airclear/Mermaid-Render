@@ -1,13 +1,20 @@
 <script setup lang="ts">
-import { ref } from 'vue';
-import { Layout, Select } from 'ant-design-vue';
+import { ref, watch } from 'vue';
+import { Layout, Select, List, Typography, Button } from 'ant-design-vue';
 import { THEMES } from 'beautiful-mermaid';
+import { History, Trash2 } from 'lucide-vue-next';
 import SplitLayout from './components/SplitLayout.vue';
 import CodeEditor from './components/CodeEditor.vue';
 import MermaidPreview from './components/MermaidPreview.vue';
 import ExportActions from './components/ExportActions.vue';
+import { useHistory } from './composables/useHistory';
 
-const { Header, Content } = Layout;
+const { Header, Content, Sider } = Layout;
+const ASelect = Select;
+const AList = List;
+const AListItem = List.Item;
+const ATypographyText = Typography.Text;
+const AButton = Button;
 
 const code = ref(`graph TD
     A[Start] --> B{Is it working?}
@@ -18,6 +25,9 @@ const theme = ref('zinc-light');
 const themeOptions = Object.keys(THEMES).map(key => ({ value: key, label: key }));
 
 const lastSvg = ref('');
+const isHistoryVisible = ref(false);
+
+const { history, saveSession, clearHistory } = useHistory();
 
 const onRendered = (svg: string) => {
     lastSvg.value = svg;
@@ -40,11 +50,10 @@ const handleExport = async (type: 'svg' | 'png') => {
         const ctx = canvas.getContext('2d');
         const img = new Image();
         
-        // Get dimensions from SVG
         const width = parseInt(svgElement.getAttribute('width') || '800');
         const height = parseInt(svgElement.getAttribute('height') || '600');
         
-        canvas.width = width * 2; // High DPI
+        canvas.width = width * 2;
         canvas.height = height * 2;
         
         const xml = new XMLSerializer().serializeToString(svgElement);
@@ -54,7 +63,7 @@ const handleExport = async (type: 'svg' | 'png') => {
 
         img.onload = () => {
             if (ctx) {
-                ctx.fillStyle = 'white'; // Background for PNG
+                ctx.fillStyle = 'white';
                 ctx.fillRect(0, 0, canvas.width, canvas.height);
                 ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
                 const url = canvas.toDataURL('image/png');
@@ -68,6 +77,23 @@ const handleExport = async (type: 'svg' | 'png') => {
     }
 };
 
+// Debounce save to history
+let saveTimeout: ReturnType<typeof setTimeout>;
+watch([code, theme], () => {
+    clearTimeout(saveTimeout);
+    saveTimeout = setTimeout(() => {
+        saveSession(code.value, theme.value);
+    }, 2000);
+});
+
+const loadFromHistory = (item: { code: string, theme: string }) => {
+    code.value = item.code;
+    theme.value = item.theme;
+};
+
+const formatDate = (timestamp: number) => {
+    return new Date(timestamp).toLocaleString();
+};
 </script>
 
 <template>
@@ -75,23 +101,58 @@ const handleExport = async (type: 'svg' | 'png') => {
     <a-layout-header class="header">
       <div class="logo">Mermaid Tool</div>
       <div class="header-actions">
+        <a-button type="text" @click="isHistoryVisible = !isHistoryVisible" class="history-toggle">
+            <template #icon><History :size="18" /></template>
+            History
+        </a-button>
         <span class="label">Theme:</span>
         <a-select v-model:value="theme" style="width: 150px" :options="themeOptions" size="small" />
         <ExportActions @export="handleExport" />
       </div>
     </a-layout-header>
-    <a-layout-content class="content">
-      <div class="main-container">
-        <SplitLayout>
-          <template #editor>
-            <CodeEditor v-model="code" />
-          </template>
-          <template #preview>
-            <MermaidPreview :code="code" :theme="theme" @rendered="onRendered" />
-          </template>
-        </SplitLayout>
-      </div>
-    </a-layout-content>
+    <a-layout>
+      <a-layout-sider
+        v-if="isHistoryVisible"
+        width="300"
+        theme="light"
+        class="history-sider"
+        collapsible
+        :trigger="null"
+      >
+        <div class="history-header">
+            <h3>Recent Sessions</h3>
+            <a-button type="text" danger @click="clearHistory">
+                <template #icon><Trash2 :size="14" /></template>
+            </a-button>
+        </div>
+        <a-list :data-source="history" size="small" class="history-list">
+            <template #renderItem="{ item }">
+                <a-list-item class="history-item" @click="loadFromHistory(item)">
+                    <div class="history-item-content">
+                        <a-typography-text strong ellipsis class="history-code-preview">
+                            {{ item.code.split('\n')[0] }}
+                        </a-typography-text>
+                        <a-typography-text type="secondary" class="history-date">
+                            {{ formatDate(item.timestamp) }}
+                        </a-typography-text>
+                    </div>
+                </a-list-item>
+            </template>
+        </a-list>
+      </a-layout-sider>
+      <a-layout-content class="content">
+        <div class="main-container">
+          <SplitLayout>
+            <template #editor>
+              <CodeEditor v-model="code" />
+            </template>
+            <template #preview>
+              <MermaidPreview :code="code" :theme="theme" @rendered="onRendered" />
+            </template>
+          </SplitLayout>
+        </div>
+      </a-layout-content>
+    </a-layout>
   </a-layout>
 </template>
 
@@ -105,6 +166,7 @@ const handleExport = async (type: 'svg' | 'png') => {
   justify-content: space-between;
   padding: 0 24px;
   color: white;
+  z-index: 100;
 }
 .header-actions {
     display: flex;
@@ -114,9 +176,51 @@ const handleExport = async (type: 'svg' | 'png') => {
 .label {
     color: rgba(255, 255, 255, 0.85);
 }
+.history-toggle {
+    color: white;
+}
+.history-toggle:hover {
+    color: #1890ff;
+}
 .logo {
   font-size: 1.5rem;
   font-weight: bold;
+}
+.history-sider {
+    border-right: 1px solid #f0f0f0;
+    overflow-y: auto;
+}
+.history-header {
+    padding: 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #f0f0f0;
+}
+.history-header h3 {
+    margin: 0;
+}
+.history-list {
+    padding: 0;
+}
+.history-item {
+    cursor: pointer;
+    transition: background 0.3s;
+    padding: 12px 16px !important;
+}
+.history-item:hover {
+    background: #f0f7ff;
+}
+.history-item-content {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+}
+.history-code-preview {
+    max-width: 100%;
+}
+.history-date {
+    font-size: 12px;
 }
 .content {
   background: #f0f2f5;

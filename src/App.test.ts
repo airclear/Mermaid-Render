@@ -14,7 +14,11 @@ describe('App.vue', () => {
         stubs: {
           CodeEditor: true,
           MermaidPreview: true,
-          ExportActions: true
+          ExportActions: true,
+          'a-layout-sider': true,
+          'a-list': true,
+          'a-list-item': true,
+          'a-typography-text': true
         }
       }
     })
