@@ -6,7 +6,7 @@
 - **Responsiveness:** The real-time preview should feel instantaneous.
 
 ## Visual Identity
-- **Style:** Clean and modern, following Material Design principles.
+- **Style:** Clean and modern, following Material Design principles under the brand name **Mermaid Render**.
 - **Color Palette:** A professional blue, white, and grey scheme that provides high clarity for both text and diagrams.
 - **Typography:** Clear, legible sans-serif fonts (e.g., Roboto or Inter) for the UI, and a monospaced font for the Mermaid editor.
 

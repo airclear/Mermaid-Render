@@ -1,4 +1,4 @@
-# Tech Stack
+# Tech Stack - Mermaid Render (v1.0.0)
 
 ## Frontend Framework
 - **Vue.js 3:** Composition API with TypeScript for a modern, type-safe development experience.
