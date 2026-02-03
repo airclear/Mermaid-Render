@@ -4,9 +4,7 @@ import MermaidPreview from './MermaidPreview.vue'
 
 // Mock beautiful-mermaid since it requires a real DOM with SVG support
 vi.mock('beautiful-mermaid', () => ({
-  default: {
-    render: vi.fn()
-  }
+  renderMermaid: vi.fn(() => Promise.resolve('<svg>Mock Diagram</svg>'))
 }))
 
 describe('MermaidPreview.vue', () => {
@@ -18,6 +16,4 @@ describe('MermaidPreview.vue', () => {
     })
     expect(wrapper.find('.mermaid-preview').exists()).toBe(true)
   })
-
-  // We'll verify that the component attempts to render
 })

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref, onMounted, watch } from 'vue'
-import mermaid from 'beautiful-mermaid'
+import { renderMermaid } from 'beautiful-mermaid'
 
 const props = defineProps<{
   code: string
@@ -11,14 +11,13 @@ const container = ref<HTMLElement | null>(null)
 const renderDiagram = async () => {
   if (container.value) {
     try {
-      container.value.innerHTML = props.code // Fallback for simple text or handle proper replacement
-      // Note: beautiful-mermaid usage might need to be adjusted based on its exact API.
-      // Based on typical mermaid usage:
-      await mermaid.render(container.value, props.code)
+      // beautiful-mermaid returns the SVG string directly
+      const svg = await renderMermaid(props.code)
+      container.value.innerHTML = svg
     } catch (e) {
       console.error('Mermaid render error:', e)
       if (container.value) {
-        container.value.innerHTML = `<div class="error">Error rendering diagram</div>`
+        container.value.innerHTML = `<div class="error">Error rendering diagram: ${e}</div>`
       }
     }
   }
@@ -45,5 +44,9 @@ watch(() => props.code, () => {
   overflow: auto;
   display: flex;
   justify-content: center;
+}
+:deep(svg) {
+    max-width: 100%;
+    height: auto;
 }
 </style>
