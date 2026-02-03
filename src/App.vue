@@ -77,7 +77,6 @@ const handleExport = async (type: 'svg' | 'png') => {
     }
 };
 
-// Debounce save to history
 let saveTimeout: ReturnType<typeof setTimeout>;
 watch([code, theme], () => {
     clearTimeout(saveTimeout);
@@ -97,25 +96,25 @@ const formatDate = (timestamp: number) => {
 </script>
 
 <template>
-  <a-layout class="layout">
-    <a-layout-header class="header">
+  <a-layout class="layout-container">
+    <a-layout-header class="app-header">
       <div class="header-left">
-        <LayoutIcon class="header-icon" :size="24" />
-        <span class="logo">Mermaid Tool</span>
+        <LayoutIcon class="logo-icon" :size="24" />
+        <h1 class="logo-text">Mermaid Tool</h1>
       </div>
-      <div class="header-actions">
-        <a-button type="text" @click="isHistoryVisible = !isHistoryVisible" class="history-toggle">
+      <div class="header-right">
+        <a-button type="text" @click="isHistoryVisible = !isHistoryVisible" class="history-btn">
             <template #icon><History :size="18" /></template>
             History
         </a-button>
-        <div class="theme-selector">
-            <span class="label">Theme:</span>
+        <div class="theme-picker">
+            <span class="theme-label">Theme:</span>
             <a-select v-model:value="theme" style="width: 150px" :options="themeOptions" size="small" />
         </div>
         <ExportActions @export="handleExport" />
       </div>
     </a-layout-header>
-    <a-layout>
+    <a-layout class="main-body">
       <a-layout-sider
         v-if="isHistoryVisible"
         width="300"
@@ -145,8 +144,8 @@ const formatDate = (timestamp: number) => {
             </template>
         </a-list>
       </a-layout-sider>
-      <a-layout-content class="content">
-        <div class="main-container">
+      <a-layout-content class="app-content">
+        <div class="split-layout-wrapper">
           <SplitLayout>
             <template #editor>
               <CodeEditor v-model="code" />
@@ -162,56 +161,68 @@ const formatDate = (timestamp: number) => {
 </template>
 
 <style scoped>
-.layout {
-  min-height: 100vh;
+.layout-container {
+  height: 100vh;
+  width: 100vw;
 }
-.header {
+.app-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
   padding: 0 24px;
+  background: #001529;
   color: white;
+  height: 64px;
+  line-height: 64px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
   z-index: 100;
-  line-height: 64px; /* Align with Ant Design default */
 }
 .header-left {
     display: flex;
     align-items: center;
     gap: 12px;
 }
-.header-icon {
+.logo-icon {
     color: #1890ff;
 }
-.header-actions {
-    display: flex;
-    align-items: center;
-    gap: 24px;
-}
-.theme-selector {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-}
-.label {
-    color: rgba(255, 255, 255, 0.85);
-    font-size: 14px;
-}
-.history-toggle {
-    color: white;
-    display: flex;
-    align-items: center;
-    gap: 4px;
-}
-.history-toggle:hover {
-    color: #1890ff;
-}
-.logo {
+.logo-text {
+  margin: 0;
+  color: white;
   font-size: 1.25rem;
   font-weight: bold;
   letter-spacing: 0.5px;
 }
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+.theme-picker {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+.theme-label {
+    color: rgba(255, 255, 255, 0.85);
+    font-size: 14px;
+}
+.history-btn {
+    color: white;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+.history-btn:hover {
+    color: #40a9ff;
+}
+
+.main-body {
+    height: calc(100vh - 64px);
+}
+
 .history-sider {
     border-right: 1px solid #f0f0f0;
+    height: 100%;
     overflow-y: auto;
 }
 .history-header {
@@ -224,13 +235,9 @@ const formatDate = (timestamp: number) => {
 .history-header h3 {
     margin: 0;
 }
-.history-list {
-    padding: 0;
-}
 .history-item {
     cursor: pointer;
     transition: background 0.3s;
-    padding: 12px 16px !important;
 }
 .history-item:hover {
     background: #f0f7ff;
@@ -240,21 +247,18 @@ const formatDate = (timestamp: number) => {
     flex-direction: column;
     width: 100%;
 }
-.history-code-preview {
-    max-width: 100%;
-}
 .history-date {
     font-size: 12px;
 }
-.content {
-  background: #f0f2f5;
-  height: calc(100vh - 64px);
-  padding: 0; /* Full width */
-}
-.main-container {
-  background: #fff;
+
+.app-content {
   padding: 0;
   height: 100%;
-  overflow: hidden;
+  background: #fff;
+}
+.split-layout-wrapper {
+  height: 100%;
+  width: 100%;
+  text-align: left; /* Ensure text alignment is reset */
 }
 </style>

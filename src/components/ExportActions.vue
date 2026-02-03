@@ -11,14 +11,26 @@ defineEmits<{
 </script>
 
 <template>
-  <a-space>
+  <a-space :size="12">
     <a-button class="export-svg" @click="$emit('export', 'svg')">
-      <template #icon><Download /></template>
+      <template #icon>
+        <Download :size="16" style="vertical-align: -0.125em; margin-right: 4px;" />
+      </template>
       Export SVG
     </a-button>
     <a-button class="export-png" @click="$emit('export', 'png')">
-      <template #icon><Download /></template>
+      <template #icon>
+        <Download :size="16" style="vertical-align: -0.125em; margin-right: 4px;" />
+      </template>
       Export PNG
     </a-button>
   </a-space>
 </template>
+
+<style scoped>
+.ant-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+</style>
