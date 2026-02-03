@@ -18,7 +18,7 @@ Focuses on updating all internal and external identifiers to the new name "Merma
 Creation of the `README.md` and `LICENSE` files.
 
 - [x] Task: Generate MIT LICENSE file [4e5606e]
-- [ ] Task: Create comprehensive `README.md`
+- [x] Task: Create comprehensive README.md [e47e23e]
     - [ ] Add header and `beautiful-mermaid` attribution
     - [ ] Add features list and visual preview section
     - [ ] Add installation and development instructions
