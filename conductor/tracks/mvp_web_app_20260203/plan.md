@@ -31,7 +31,6 @@
 - [x] Task: Implement Export Functionality (SVG/PNG) 110f284
     - [ ] Write Tests: Verify export triggers download logic
     - [ ] Implement: Use `beautiful-mermaid` or browser APIs to capture and download the diagram
-- [ ] Task: Implement Session History & LocalStorage
-    - [ ] Write Tests: Verify data is saved to and loaded from `localStorage`
-    - [ ] Implement: Create a history sidebar and auto-save logic
+- [x] Task: Implement Session History & LocalStorage 1b7d4cd
+    - [ ] Write Tests: Verify data is saved to and loaded from localStorage
 - [ ] Task: Conductor - User Manual Verification 'Phase 3: Features & Persistence' (Protocol in workflow.md)
