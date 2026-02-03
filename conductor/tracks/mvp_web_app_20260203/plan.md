@@ -28,7 +28,7 @@
 - [x] Task: Implement Theme Selection 9351262
     - [ ] Write Tests: Verify theme change updates the renderer
     - [ ] Implement: Add a selector in the header and pass theme to `beautiful-mermaid`
-- [ ] Task: Implement Export Functionality (SVG/PNG)
+- [x] Task: Implement Export Functionality (SVG/PNG) 110f284
     - [ ] Write Tests: Verify export triggers download logic
     - [ ] Implement: Use `beautiful-mermaid` or browser APIs to capture and download the diagram
 - [ ] Task: Implement Session History & LocalStorage
