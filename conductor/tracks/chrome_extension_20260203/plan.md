@@ -18,9 +18,9 @@ This plan outlines the steps to adapt the `tool-mermaid` application into a Chro
 
 ## Phase 2: Environment Adaptation & Testing
 
-- [ ] Task: Environment Detection & Storage Abstraction.
-    - [ ] Create a utility to detect if the app is running as an extension or a web app.
-    - [ ] Ensure `LocalStorage` usage is robust for both environments.
+- [x] Task: Environment Detection & Storage Abstraction. 63e932a
+    - [x] Create a utility to detect if the app is running as an extension or a web app.
+    - [x] Ensure `LocalStorage` usage is robust for both environments.
 - [ ] Task: Content Security Policy (CSP) Verification.
     - [ ] Verify that `beautiful-mermaid` and `CodeMirror` function correctly under the extension's default CSP.
     - [ ] Adjust `manifest.json` CSP if required for external assets or script execution.
