@@ -1,9 +1,10 @@
 <script setup lang="ts">
 import { ref, onMounted, watch } from 'vue'
-import { renderMermaid } from 'beautiful-mermaid'
+import { renderMermaid, THEMES } from 'beautiful-mermaid'
 
 const props = defineProps<{
-  code: string
+  code: string,
+  theme?: string
 }>()
 
 const container = ref<HTMLElement | null>(null)
@@ -11,8 +12,8 @@ const container = ref<HTMLElement | null>(null)
 const renderDiagram = async () => {
   if (container.value) {
     try {
-      // beautiful-mermaid returns the SVG string directly
-      const svg = await renderMermaid(props.code)
+      const themeOptions = props.theme && THEMES[props.theme] ? THEMES[props.theme] : {}
+      const svg = await renderMermaid(props.code, themeOptions)
       container.value.innerHTML = svg
     } catch (e) {
       console.error('Mermaid render error:', e)
@@ -27,7 +28,7 @@ onMounted(() => {
   renderDiagram()
 })
 
-watch(() => props.code, () => {
+watch(() => [props.code, props.theme], () => {
   renderDiagram()
 })
 </script>
