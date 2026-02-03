@@ -25,7 +25,7 @@
 - [x] Task: Conductor - User Manual Verification 'Phase 2: Core Editor & Preview Layout' (Protocol in workflow.md) [checkpoint: ec8e212]
 
 ## Phase 3: Features & Persistence
-- [ ] Task: Implement Theme Selection
+- [x] Task: Implement Theme Selection 9351262
     - [ ] Write Tests: Verify theme change updates the renderer
     - [ ] Implement: Add a selector in the header and pass theme to `beautiful-mermaid`
 - [ ] Task: Implement Export Functionality (SVG/PNG)
