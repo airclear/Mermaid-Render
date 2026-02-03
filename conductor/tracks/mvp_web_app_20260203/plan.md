@@ -19,7 +19,7 @@
 - [x] Task: Integrate beautiful-mermaid Preview 3dd6de8
     - [ ] Write Tests: Verify preview component renders a placeholder or SVG
     - [ ] Implement: Create a component that uses `beautiful-mermaid` to render the editor's content
-- [ ] Task: Add Editor Collapse Functionality
+- [x] Task: Add Editor Collapse Functionality e4179c7
     - [ ] Write Tests: Verify state changes and layout updates when collapsed
     - [ ] Implement: Add a toggle button and transition logic
 - [ ] Task: Conductor - User Manual Verification 'Phase 2: Core Editor & Preview Layout' (Protocol in workflow.md)
