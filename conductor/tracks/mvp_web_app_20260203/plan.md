@@ -22,7 +22,7 @@
 - [x] Task: Add Editor Collapse Functionality e4179c7
     - [ ] Write Tests: Verify state changes and layout updates when collapsed
     - [ ] Implement: Add a toggle button and transition logic
-- [~] Task: Conductor - User Manual Verification 'Phase 2: Core Editor & Preview Layout' (Protocol in workflow.md)
+- [x] Task: Conductor - User Manual Verification 'Phase 2: Core Editor & Preview Layout' (Protocol in workflow.md) [checkpoint: ec8e212]
 
 ## Phase 3: Features & Persistence
 - [ ] Task: Implement Theme Selection
