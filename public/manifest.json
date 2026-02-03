@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
-  "name": "Mermaid Editor",
+  "name": "Mermaid Render",
   "version": "1.0.0",
-  "description": "A beautiful Mermaid diagram editor.",
+  "description": "A beautiful Mermaid diagram editor based on beautiful-mermaid.",
   "icons": {
     "16": "icons/icon-16.png",
     "48": "icons/icon-48.png",
