@@ -4,7 +4,7 @@
 - [x] Task: Initialize Vite project with Vue 3 and TypeScript e6a6805
     - [ ] Run `npm create vite@latest . -- --template vue-ts`
     - [ ] Install dependencies: `ant-design-vue`, `beautiful-mermaid`, `codemirror`, `@codemirror/lang-javascript` (or specific mermaid if available), `lucide-vue-next` (for icons)
-- [ ] Task: Configure basic project structure and Ant Design Vue
+- [x] Task: Configure basic project structure and Ant Design Vue 0b2d2ac
     - [ ] Set up Ant Design Vue plugin in `main.ts`
     - [ ] Create basic layout component with a header and main content area
 - [ ] Task: Conductor - User Manual Verification 'Phase 1: Project Scaffolding & Basic Setup' (Protocol in workflow.md)
