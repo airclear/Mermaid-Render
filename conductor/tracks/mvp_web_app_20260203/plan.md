@@ -7,7 +7,7 @@
 - [x] Task: Configure basic project structure and Ant Design Vue 0b2d2ac
     - [ ] Set up Ant Design Vue plugin in `main.ts`
     - [ ] Create basic layout component with a header and main content area
-- [ ] Task: Conductor - User Manual Verification 'Phase 1: Project Scaffolding & Basic Setup' (Protocol in workflow.md)
+- [~] Task: Conductor - User Manual Verification 'Phase 1: Project Scaffolding & Basic Setup' (Protocol in workflow.md)
 
 ## Phase 2: Core Editor & Preview Layout
 - [ ] Task: Create Split-Screen Layout Component
