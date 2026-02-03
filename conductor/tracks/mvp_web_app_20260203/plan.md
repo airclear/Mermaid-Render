@@ -33,4 +33,4 @@
     - [ ] Implement: Use `beautiful-mermaid` or browser APIs to capture and download the diagram
 - [x] Task: Implement Session History & LocalStorage 1b7d4cd
     - [ ] Write Tests: Verify data is saved to and loaded from localStorage
-- [ ] Task: Conductor - User Manual Verification 'Phase 3: Features & Persistence' (Protocol in workflow.md)
+- [~] Task: Conductor - User Manual Verification 'Phase 3: Features & Persistence' (Protocol in workflow.md)
