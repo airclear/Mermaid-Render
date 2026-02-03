@@ -13,7 +13,7 @@
 - [x] Task: Create Split-Screen Layout Component 6763b12
     - [ ] Write Tests: Verify layout renders editor and preview containers
     - [ ] Implement: Use Ant Design Vue or custom CSS for a flexible split pane
-- [ ] Task: Integrate CodeMirror 6 Editor
+- [x] Task: Integrate CodeMirror 6 Editor c4a3db9
     - [ ] Write Tests: Verify editor component mounts and emits changes
     - [ ] Implement: Create a Vue wrapper for CodeMirror
 - [ ] Task: Integrate beautiful-mermaid Preview
