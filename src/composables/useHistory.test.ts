@@ -17,9 +17,13 @@ describe('useHistory', () => {
     saveSession('graph TD; A-->B;', 'zinc-light')
     
     expect(history.value.length).toBe(1)
-    expect(history.value[0].code).toBe('graph TD; A-->B;')
-    expect(history.value[0].theme).toBe('zinc-light')
-    expect(history.value[0].timestamp).toBeDefined()
+    const item = history.value[0]
+    expect(item).toBeDefined()
+    if (item) {
+      expect(item.code).toBe('graph TD; A-->B;')
+      expect(item.theme).toBe('zinc-light')
+      expect(item.timestamp).toBeDefined()
+    }
   })
 
   it('persists history to localStorage', () => {
@@ -28,7 +32,9 @@ describe('useHistory', () => {
     
     const stored = JSON.parse(localStorage.getItem('mermaid_history') || '[]')
     expect(stored.length).toBe(1)
-    expect(stored[0].code).toBe('test code')
+    if (stored.length > 0) {
+      expect(stored[0].code).toBe('test code')
+    }
   })
 
   it('loads history from localStorage on initialization', () => {
@@ -37,6 +43,10 @@ describe('useHistory', () => {
     
     const { history } = useHistory()
     expect(history.value.length).toBe(1)
-    expect(history.value[0].code).toBe('old code')
+    const item = history.value[0]
+    expect(item).toBeDefined()
+    if (item) {
+      expect(item.code).toBe('old code')
+    }
   })
 })

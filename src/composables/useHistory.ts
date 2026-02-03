@@ -1,12 +1,13 @@
-import { ref, onMounted } from 'vue'
+import { ref } from 'vue'
 
 export interface HistoryItem {
+  id: string
   code: string
   theme: string
   timestamp: number
 }
 
-const STORAGE_KEY = 'mermaid_history'
+const STORAGE_KEY = 'mermaid-editor-history'
 const MAX_HISTORY = 50
 
 export function useHistory() {
@@ -18,25 +19,26 @@ export function useHistory() {
       try {
         history.value = JSON.parse(stored)
       } catch (e) {
-        console.error('Failed to parse history from localStorage', e)
+        console.error('Failed to parse history', e)
         history.value = []
       }
     }
   }
 
   const saveSession = (code: string, theme: string) => {
+    // Avoid saving duplicates if the latest entry is the same
+    if (history.value.length > 0) {
+      const latest = history.value[0]
+      if (latest && latest.code === code && latest.theme === theme) {
+        return
+      }
+    }
+
     const newItem: HistoryItem = {
+      id: Date.now().toString(),
       code,
       theme,
       timestamp: Date.now()
-    }
-    
-    // Avoid duplicates if same code and theme as latest
-    if (history.value.length > 0) {
-        const latest = history.value[0]
-        if (latest.code === code && latest.theme === theme) {
-            return;
-        }
     }
 
     history.value = [newItem, ...history.value].slice(0, MAX_HISTORY)

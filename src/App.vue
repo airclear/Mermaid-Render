@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref, watch } from 'vue';
-import { Layout, Select, List, Typography, Button } from 'ant-design-vue';
+import { Select, List, Typography, Button } from 'ant-design-vue';
 import { THEMES } from 'beautiful-mermaid';
 import { History, Trash2, Layout as LayoutIcon } from 'lucide-vue-next';
 import SplitLayout from './components/SplitLayout.vue';
@@ -9,7 +9,7 @@ import MermaidPreview from './components/MermaidPreview.vue';
 import ExportActions from './components/ExportActions.vue';
 import { useHistory } from './composables/useHistory';
 
-const { Header, Content, Sider } = Layout;
+// const { Header, Content, Sider } = Layout;
 const ASelect = Select;
 const AList = List;
 const AListItem = List.Item;
