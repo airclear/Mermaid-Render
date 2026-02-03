@@ -1,0 +1,32 @@
+# Implementation Plan: GitHub Preparation and Project Renaming
+
+This plan outlines the steps to rename the project to "Mermaid Render", create a comprehensive `README.md`, and add an MIT license in preparation for open-sourcing on GitHub.
+
+## Phase 1: Project Renaming and Branding
+Focuses on updating all internal and external identifiers to the new name "Mermaid Render".
+
+- [x] Task: Update project metadata files (package.json, manifest.json) [0bf9251]
+    - [ ] Update `name` and `version` in `package.json`
+    - [ ] Update `name` and `description` in `public/manifest.json`
+- [ ] Task: Update UI and HTML display titles
+    - [ ] Update `<title>` in `index.html`
+    - [ ] Update any branding text within `App.vue` or components
+- [ ] Task: Verify branding consistency across Web and Extension builds
+- [ ] Task: Conductor - User Manual Verification 'Phase 1: Project Renaming and Branding' (Protocol in workflow.md)
+
+## Phase 2: Documentation and Licensing
+Creation of the `README.md` and `LICENSE` files.
+
+- [ ] Task: Generate MIT LICENSE file
+- [ ] Task: Create comprehensive `README.md`
+    - [ ] Add header and `beautiful-mermaid` attribution
+    - [ ] Add features list and visual preview section
+    - [ ] Add installation and development instructions
+- [ ] Task: Conductor - User Manual Verification 'Phase 2: Documentation and Licensing' (Protocol in workflow.md)
+
+## Phase 3: Final Verification
+Ensuring the project still functions correctly after all changes.
+
+- [ ] Task: Run full build (Web and Extension) to ensure no regressions
+- [ ] Task: Execute existing tests to verify stability
+- [ ] Task: Conductor - User Manual Verification 'Phase 3: Final Verification' (Protocol in workflow.md)
