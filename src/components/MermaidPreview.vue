@@ -9,12 +9,17 @@ const props = defineProps<{
 
 const container = ref<HTMLElement | null>(null)
 
+const emit = defineEmits<{
+  (e: 'rendered', svg: string): void
+}>()
+
 const renderDiagram = async () => {
   if (container.value) {
     try {
       const themeOptions = props.theme && THEMES[props.theme] ? THEMES[props.theme] : {}
       const svg = await renderMermaid(props.code, themeOptions)
       container.value.innerHTML = svg
+      emit('rendered', svg)
     } catch (e) {
       console.error('Mermaid render error:', e)
       if (container.value) {

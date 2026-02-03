@@ -13,7 +13,8 @@ describe('App.vue', () => {
         plugins: [Antd],
         stubs: {
           CodeEditor: true,
-          MermaidPreview: true
+          MermaidPreview: true,
+          ExportActions: true
         }
       }
     })
