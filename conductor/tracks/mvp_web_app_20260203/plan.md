@@ -16,7 +16,7 @@
 - [x] Task: Integrate CodeMirror 6 Editor c4a3db9
     - [ ] Write Tests: Verify editor component mounts and emits changes
     - [ ] Implement: Create a Vue wrapper for CodeMirror
-- [ ] Task: Integrate beautiful-mermaid Preview
+- [x] Task: Integrate beautiful-mermaid Preview 3dd6de8
     - [ ] Write Tests: Verify preview component renders a placeholder or SVG
     - [ ] Implement: Create a component that uses `beautiful-mermaid` to render the editor's content
 - [ ] Task: Add Editor Collapse Functionality
