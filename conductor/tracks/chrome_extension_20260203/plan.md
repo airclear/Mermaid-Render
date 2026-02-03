@@ -2,7 +2,7 @@
 
 This plan outlines the steps to adapt the `tool-mermaid` application into a Chrome Extension (Manifest V3) that opens in a new tab.
 
-## Phase 1: Infrastructure & Configuration
+## Phase 1: Infrastructure & Configuration [checkpoint: d88bb37]
 
 - [x] Task: Configure Vite for multi-target builds. 3ca0e83
     - [x] Update `vite.config.ts` to support building both the web app and the extension.
@@ -14,7 +14,7 @@ This plan outlines the steps to adapt the `tool-mermaid` application into a Chro
 - [x] Task: Implement Background Service Worker. 279b2bf
     - [x] Create `src/background.ts` to handle the `action.onClicked` event to open `index.html` in a new tab.
     - [x] Ensure the background script is bundled correctly by Vite.
-- [ ] Task: Conductor - User Manual Verification 'Phase 1: Infrastructure & Configuration' (Protocol in workflow.md)
+- [x] Task: Conductor - User Manual Verification 'Phase 1: Infrastructure & Configuration' (Protocol in workflow.md) d88bb37
 
 ## Phase 2: Environment Adaptation & Testing
 
