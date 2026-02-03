@@ -21,4 +21,15 @@ describe('SplitLayout.vue', () => {
     expect(wrapper.find('.editor-pane').exists()).toBe(true)
     expect(wrapper.find('.preview-pane').exists()).toBe(true)
   })
+
+  it('collapses the editor pane', async () => {
+    const wrapper = mount(SplitLayout)
+    const toggleButton = wrapper.find('.toggle-button')
+    
+    expect(toggleButton.exists()).toBe(true)
+    
+    await toggleButton.trigger('click')
+    
+    expect(wrapper.find('.editor-pane').classes()).toContain('collapsed')
+  })
 })
