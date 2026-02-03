@@ -1,7 +1,7 @@
 # Specification: Chrome Extension Implementation
 
 ## Overview
-This track focuses on adapting the existing `tool-mermaid` web application into a fully functional Chrome Extension (Manifest V3). The extension will provide the same high-quality Mermaid rendering experience but optimized for a browser environment as a standalone tool.
+This track focuses on adapting the existing `Mermaid Render` web application into a fully functional Chrome Extension (Manifest V3). The extension will provide the same high-quality Mermaid rendering experience but optimized for a browser environment as a standalone tool.
 
 ## Functional Requirements
 - **Build Target:** Configure the build system (Vite) to generate a Chrome Extension package.
