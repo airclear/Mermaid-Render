@@ -10,7 +10,7 @@
 - [x] Task: Conductor - User Manual Verification 'Phase 1: Project Scaffolding & Basic Setup' (Protocol in workflow.md) [checkpoint: d2a7237]
 
 ## Phase 2: Core Editor & Preview Layout
-- [ ] Task: Create Split-Screen Layout Component
+- [x] Task: Create Split-Screen Layout Component 6763b12
     - [ ] Write Tests: Verify layout renders editor and preview containers
     - [ ] Implement: Use Ant Design Vue or custom CSS for a flexible split pane
 - [ ] Task: Integrate CodeMirror 6 Editor
