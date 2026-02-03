@@ -11,9 +11,9 @@ This plan outlines the steps to adapt the `tool-mermaid` application into a Chro
     - [x] Create `public/manifest.json` following Manifest V3 standards.
     - [x] Set `action` to open `index.html` in a new tab (using a background script if necessary, or `default_popup` if we were using a popup, but since we want a new tab, we'll likely use a background worker).
     - [x] Source or create placeholder icons (16, 48, 128) in `public/icons/`.
-- [ ] Task: Implement Background Service Worker.
-    - [ ] Create `src/background.ts` to handle the `action.onClicked` event to open `index.html` in a new tab.
-    - [ ] Ensure the background script is bundled correctly by Vite.
+- [x] Task: Implement Background Service Worker. 279b2bf
+    - [x] Create `src/background.ts` to handle the `action.onClicked` event to open `index.html` in a new tab.
+    - [x] Ensure the background script is bundled correctly by Vite.
 - [ ] Task: Conductor - User Manual Verification 'Phase 1: Infrastructure & Configuration' (Protocol in workflow.md)
 
 ## Phase 2: Environment Adaptation & Testing
