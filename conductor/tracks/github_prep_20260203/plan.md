@@ -11,13 +11,13 @@ Focuses on updating all internal and external identifiers to the new name "Merma
 - [x] Task: Update UI and HTML display titles [7327296]
     - [ ] Update `<title>` in `index.html`
     - [ ] Update any branding text within `App.vue` or components
-- [ ] Task: Verify branding consistency across Web and Extension builds
-- [ ] Task: Conductor - User Manual Verification 'Phase 1: Project Renaming and Branding' (Protocol in workflow.md)
+- [x] Task: Verify branding consistency across Web and Extension builds [7327296]
+- [x] Task: Conductor - User Manual Verification 'Phase 1: Project Renaming and Branding' (Protocol in workflow.md) [d1b7f9d]
 
 ## Phase 2: Documentation and Licensing
 Creation of the `README.md` and `LICENSE` files.
 
-- [ ] Task: Generate MIT LICENSE file
+- [x] Task: Generate MIT LICENSE file [4e5606e]
 - [ ] Task: Create comprehensive `README.md`
     - [ ] Add header and `beautiful-mermaid` attribution
     - [ ] Add features list and visual preview section
