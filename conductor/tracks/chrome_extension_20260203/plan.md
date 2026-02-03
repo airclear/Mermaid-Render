@@ -1,0 +1,35 @@
+# Implementation Plan: Chrome Extension Implementation
+
+This plan outlines the steps to adapt the `tool-mermaid` application into a Chrome Extension (Manifest V3) that opens in a new tab.
+
+## Phase 1: Infrastructure & Configuration
+
+- [x] Task: Configure Vite for multi-target builds. 3ca0e83
+    - [x] Update `vite.config.ts` to support building both the web app and the extension.
+    - [x] Add a specific build command for the extension in `package.json`.
+- [ ] Task: Create Extension Manifest and Assets.
+    - [ ] Create `public/manifest.json` following Manifest V3 standards.
+    - [ ] Set `action` to open `index.html` in a new tab (using a background script if necessary, or `default_popup` if we were using a popup, but since we want a new tab, we'll likely use a background worker).
+    - [ ] Source or create placeholder icons (16, 48, 128) in `public/icons/`.
+- [ ] Task: Implement Background Service Worker.
+    - [ ] Create `src/background.ts` to handle the `action.onClicked` event to open `index.html` in a new tab.
+    - [ ] Ensure the background script is bundled correctly by Vite.
+- [ ] Task: Conductor - User Manual Verification 'Phase 1: Infrastructure & Configuration' (Protocol in workflow.md)
+
+## Phase 2: Environment Adaptation & Testing
+
+- [ ] Task: Environment Detection & Storage Abstraction.
+    - [ ] Create a utility to detect if the app is running as an extension or a web app.
+    - [ ] Ensure `LocalStorage` usage is robust for both environments.
+- [ ] Task: Content Security Policy (CSP) Verification.
+    - [ ] Verify that `beautiful-mermaid` and `CodeMirror` function correctly under the extension's default CSP.
+    - [ ] Adjust `manifest.json` CSP if required for external assets or script execution.
+- [ ] Task: Build and Load Test.
+    - [ ] Execute the extension build.
+    - [ ] Manually load the extension in `chrome://extensions`.
+    - [ ] Verify that clicking the icon opens the editor in a new tab.
+- [ ] Task: Feature Verification.
+    - [ ] Verify Mermaid rendering works.
+    - [ ] Verify SVG/PNG export works in the extension context.
+    - [ ] Verify history persistence works.
+- [ ] Task: Conductor - User Manual Verification 'Phase 2: Environment Adaptation & Testing' (Protocol in workflow.md)
