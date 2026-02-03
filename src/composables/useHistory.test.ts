@@ -30,7 +30,7 @@ describe('useHistory', () => {
     const { saveSession } = useHistory()
     saveSession('test code', 'dark')
     
-    const stored = JSON.parse(localStorage.getItem('mermaid_history') || '[]')
+    const stored = JSON.parse(localStorage.getItem('mermaid-editor-history') || '[]')
     expect(stored.length).toBe(1)
     if (stored.length > 0) {
       expect(stored[0].code).toBe('test code')
@@ -39,7 +39,7 @@ describe('useHistory', () => {
 
   it('loads history from localStorage on initialization', () => {
     const mockHistory = [{ code: 'old code', theme: 'light', timestamp: Date.now() }]
-    localStorage.setItem('mermaid_history', JSON.stringify(mockHistory))
+    localStorage.setItem('mermaid-editor-history', JSON.stringify(mockHistory))
     
     const { history } = useHistory()
     expect(history.value.length).toBe(1)
