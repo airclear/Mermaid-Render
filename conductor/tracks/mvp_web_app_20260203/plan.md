@@ -1,7 +1,7 @@
 # Implementation Plan: MVP Web App
 
 ## Phase 1: Project Scaffolding & Basic Setup
-- [ ] Task: Initialize Vite project with Vue 3 and TypeScript
+- [x] Task: Initialize Vite project with Vue 3 and TypeScript e6a6805
     - [ ] Run `npm create vite@latest . -- --template vue-ts`
     - [ ] Install dependencies: `ant-design-vue`, `beautiful-mermaid`, `codemirror`, `@codemirror/lang-javascript` (or specific mermaid if available), `lucide-vue-next` (for icons)
 - [ ] Task: Configure basic project structure and Ant Design Vue
