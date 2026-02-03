@@ -8,7 +8,7 @@ Focuses on updating all internal and external identifiers to the new name "Merma
 - [x] Task: Update project metadata files (package.json, manifest.json) [0bf9251]
     - [ ] Update `name` and `version` in `package.json`
     - [ ] Update `name` and `description` in `public/manifest.json`
-- [ ] Task: Update UI and HTML display titles
+- [x] Task: Update UI and HTML display titles [7327296]
     - [ ] Update `<title>` in `index.html`
     - [ ] Update any branding text within `App.vue` or components
 - [ ] Task: Verify branding consistency across Web and Extension builds
