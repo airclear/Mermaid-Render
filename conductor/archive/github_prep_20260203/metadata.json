@@ -1,0 +1,8 @@
+{
+  "track_id": "github_prep_20260203",
+  "type": "chore",
+  "status": "new",
+  "created_at": "2026-02-03T10:00:00Z",
+  "updated_at": "2026-02-03T10:00:00Z",
+  "description": "Prepare project for GitHub by renaming to Mermaid Render and generating README/License"
+}
