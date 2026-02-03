@@ -100,7 +100,7 @@ const formatDate = (timestamp: number) => {
     <a-layout-header class="app-header">
       <div class="header-left">
         <LayoutIcon class="logo-icon" :size="24" />
-        <h1 class="logo-text">Mermaid Tool</h1>
+        <h1 class="logo-text">Mermaid Render</h1>
       </div>
       <div class="header-right">
         <a-button type="text" @click="isHistoryVisible = !isHistoryVisible" class="history-btn">
