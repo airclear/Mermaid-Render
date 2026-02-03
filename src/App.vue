@@ -2,7 +2,7 @@
 import { ref, watch } from 'vue';
 import { Layout, Select, List, Typography, Button } from 'ant-design-vue';
 import { THEMES } from 'beautiful-mermaid';
-import { History, Trash2 } from 'lucide-vue-next';
+import { History, Trash2, Layout as LayoutIcon } from 'lucide-vue-next';
 import SplitLayout from './components/SplitLayout.vue';
 import CodeEditor from './components/CodeEditor.vue';
 import MermaidPreview from './components/MermaidPreview.vue';
@@ -99,14 +99,19 @@ const formatDate = (timestamp: number) => {
 <template>
   <a-layout class="layout">
     <a-layout-header class="header">
-      <div class="logo">Mermaid Tool</div>
+      <div class="header-left">
+        <LayoutIcon class="header-icon" :size="24" />
+        <span class="logo">Mermaid Tool</span>
+      </div>
       <div class="header-actions">
         <a-button type="text" @click="isHistoryVisible = !isHistoryVisible" class="history-toggle">
             <template #icon><History :size="18" /></template>
             History
         </a-button>
-        <span class="label">Theme:</span>
-        <a-select v-model:value="theme" style="width: 150px" :options="themeOptions" size="small" />
+        <div class="theme-selector">
+            <span class="label">Theme:</span>
+            <a-select v-model:value="theme" style="width: 150px" :options="themeOptions" size="small" />
+        </div>
         <ExportActions @export="handleExport" />
       </div>
     </a-layout-header>
@@ -167,24 +172,43 @@ const formatDate = (timestamp: number) => {
   padding: 0 24px;
   color: white;
   z-index: 100;
+  line-height: 64px; /* Align with Ant Design default */
+}
+.header-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+.header-icon {
+    color: #1890ff;
 }
 .header-actions {
     display: flex;
     align-items: center;
-    gap: 16px;
+    gap: 24px;
+}
+.theme-selector {
+    display: flex;
+    align-items: center;
+    gap: 8px;
 }
 .label {
     color: rgba(255, 255, 255, 0.85);
+    font-size: 14px;
 }
 .history-toggle {
     color: white;
+    display: flex;
+    align-items: center;
+    gap: 4px;
 }
 .history-toggle:hover {
     color: #1890ff;
 }
 .logo {
-  font-size: 1.5rem;
+  font-size: 1.25rem;
   font-weight: bold;
+  letter-spacing: 0.5px;
 }
 .history-sider {
     border-right: 1px solid #f0f0f0;
@@ -225,6 +249,7 @@ const formatDate = (timestamp: number) => {
 .content {
   background: #f0f2f5;
   height: calc(100vh - 64px);
+  padding: 0; /* Full width */
 }
 .main-container {
   background: #fff;
