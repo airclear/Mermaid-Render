@@ -2,7 +2,7 @@
 
 A simple, elegant web-based tool and Chrome extension for creating and visualizing Mermaid diagrams, powered by the [beautiful-mermaid](https://github.com/lukilabs/beautiful-mermaid) library.
 
-![Editor Preview](./docs/prototype/editor/editor_example.png)
+![Editor Preview](./docs/example/product_preview.png)
 
 ## Features
 
@@ -29,7 +29,7 @@ A simple, elegant web-based tool and Chrome extension for creating and visualizi
 
 1. **Clone the repository:**
    ```bash
-   git clone https://github.com/yourusername/mermaid-render.git
+   git clone https://github.com/airclear/mermaid-render.git
    cd mermaid-render
    ```
 
